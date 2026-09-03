@@ -6,7 +6,7 @@
   "bin": { "flaketrack": "bin/flaketrack.js" },
   "main": "src/cli.js",
   "scripts": {
-    "test": "node --test tests/"
+    "test": "node --test tests/*.test.js"
   },
   "keywords": ["flaky", "tests", "ci", "jest", "vitest", "playwright", "triage"],
   "license": "MIT",
