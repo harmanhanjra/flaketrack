@@ -4,14 +4,28 @@ on:
     branches: [cycle-4-flaketrack]
   pull_request:
     branches: [cycle-4-flaketrack]
+
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - run: npm test
+      - name: Install dependencies
+        run: npm ci
+      - name: Check JavaScript syntax
+        run: |
+          for file in src/*.js bin/*.js; do
+            node --check "$file"
+          done
+      - name: Run tests
+        run: npm test
+      - name: Audit high-severity dependencies
+        run: npm audit --audit-level=high
